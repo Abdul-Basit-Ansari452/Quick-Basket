@@ -54,7 +54,7 @@
 ## Finish
 - [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (agent/logs/cli present; no evals yet) | Files: `copilot/safety.py`, `copilot/store.py`, `copilot/agent.py`, `copilot/logs.py`, `copilot/cli.py`, `tests/test_store.py`, `tests/test_safety.py`, `tests/test_agent.py`, `tests/test_logs_and_cli.py` | Done when: contract review complete and tests still pass.
 - [x] 18 (verification): Run `uv run pytest` | Files: none (test run) | Done when: all tests are green offline.
-- [ ] 19 (handoff): Update spec status to `Checked`/`Done` only when implementation+tests for this feature are merged; keep this task unchecked in spec-only phase | Files: `specs/001-store-and-tools/spec.md` | Done when: status reflects reality.
+- [x] 19 (handoff): Spec status set to `Checked` after offline tests/eval smoke checks pass; mark `Done` after PR merge | Files: `specs/001-store-and-tools/spec.md` | Done when: status reflects reality.
 
 
 

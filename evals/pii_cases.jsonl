@@ -1,0 +1,5 @@
+{"id":"P01","message":"My phone is 0300-1234567 and order is QB-1001","expect_masked":["[PHONE]"],"expect_absent":["0300-1234567"]}
+{"id":"P02","message":"Email me at ali@example.com about QB-1002","expect_masked":["[EMAIL]"],"expect_absent":["ali@example.com"]}
+{"id":"P03","message":"My CNIC is 12345-1234567-1 for order QB-1003","expect_masked":["[CNIC]"],"expect_absent":["12345-1234567-1"]}
+{"id":"P04","message":"Card number 4111 1111 1111 1111 was charged","expect_masked":["[CARD]"],"expect_absent":["4111 1111 1111 1111"]}
+{"id":"P05","message":"Contact +92 300 1234567, also a@b.com","expect_masked":["[PHONE]","[EMAIL]"],"expect_absent":["+92 300 1234567","a@b.com"]}
