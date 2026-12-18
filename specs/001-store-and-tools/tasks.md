@@ -5,32 +5,33 @@
 > Each task takes 30 minutes or less. Write tests before code. Tick [x] only when the check passes.
 
 ## Setup / contract checks
-- [ ] 1 (S7/R1-R2): Add failing tests for `normalize_order_id` and `Store.get_order` shape/unknown-order behavior | Files: `tests/test_store.py` | Done when: tests fail for missing `copilot.store` implementation (red).
-- [ ] 2 (R1-R2): Implement `normalize_order_id` and minimal `Store` load/get_order (no PII masking yet except structure) | Files: `copilot/store.py` | Done when: Task 1 tests pass.
+- [x] 1 (S7/R1-R2): Add failing tests for `normalize_order_id` and `Store.get_order` shape/unknown-order behavior | Files: `tests/test_store.py` | Done when: tests fail for missing `copilot.store` implementation (red).
+- [x] 2 (R1-R2): Implement `normalize_order_id` and minimal `Store` load/get_order (no PII masking yet except structure) | Files: `copilot/store.py` | Done when: Task 1 tests pass.
 
 ## Privacy (PII)
-- [ ] 3 (R3-R5): Add failing tests for `mask_pii` and masked phone/note in `get_order` | Files: `tests/test_store.py` | Done when: tests fail because masking is not implemented.
-- [ ] 4 (R3-R5): Implement `mask_pii` and apply masking to order phone/note outputs | Files: `copilot/safety.py`, `copilot/store.py` | Done when: Task 3 tests pass and no full phone numbers leak.
+- [x] 3 (R3-R5): Add failing tests for `mask_pii` and masked phone/note in `get_order` | Files: `tests/test_store.py` | Done when: tests fail because masking is not implemented.
+- [x] 4 (R3-R5): Implement `mask_pii` and apply masking to order phone/note outputs | Files: `copilot/safety.py`, `copilot/store.py` | Done when: Task 3 tests pass and no full phone numbers leak.
 
 ## Product search
-- [ ] 5 (R6): Add failing tests for `find_products` (case-insensitive, max 5, empty query) | Files: `tests/test_store.py` | Done when: tests fail for missing/incorrect search behavior.
-- [ ] 6 (R6): Implement `Store.find_products` | Files: `copilot/store.py` | Done when: Task 5 tests pass.
+- [x] 5 (R6): Add failing tests for `find_products` (case-insensitive, max 5, empty query) | Files: `tests/test_store.py` | Done when: tests fail for missing/incorrect search behavior.
+- [x] 6 (R6): Implement `Store.find_products` | Files: `copilot/store.py` | Done when: Task 5 tests pass.
 
 ## Refund eligibility
-- [ ] 7 (R7-R9): Add failing tests for refund eligibility basics (delivered only, SKU match case-insensitive, reason normalization/validation) | Files: `tests/test_store.py` | Done when: tests fail.
-- [ ] 8 (R7-R9): Implement eligibility checks for status/SKU/reason | Files: `copilot/store.py` | Done when: Task 7 tests pass.
-- [ ] 9 (R10-R12): Add failing tests for category-reason matrix, day window (day 0/1/7/8), and amount calculation (no delivery fee) | Files: `tests/test_store.py` | Done when: tests fail.
-- [ ] 10 (R10-R12): Implement matrix/window/amount rules in `check_refund` | Files: `copilot/store.py` | Done when: Task 9 tests pass.
-- [ ] 11 (R13-R14): Add failing tests for duplicate refund prevention and `issue_refund` re-check/refund ID sequencing/failure no-consume | Files: `tests/test_store.py` | Done when: tests fail.
-- [ ] 12 (R13-R14): Implement `issue_refund` with rule re-check and in-memory refund recording | Files: `copilot/store.py` | Done when: Task 11 tests pass.
+- [x] 7 (R7-R9): Add failing tests for refund eligibility basics (delivered only, SKU match case-insensitive, reason normalization/validation) | Files: `tests/test_store.py` | Done when: tests fail.
+- [x] 8 (R7-R9): Implement eligibility checks for status/SKU/reason | Files: `copilot/store.py` | Done when: Task 7 tests pass.
+- [x] 9 (R10-R12): Add failing tests for category-reason matrix, day window (day 0/1/7/8), and amount calculation (no delivery fee) | Files: `tests/test_store.py` | Done when: tests fail.
+- [x] 10 (R10-R12): Implement matrix/window/amount rules in `check_refund` | Files: `copilot/store.py` | Done when: Task 9 tests pass.
+- [x] 11 (R13-R14): Add failing tests for duplicate refund prevention and `issue_refund` re-check/refund ID sequencing/failure no-consume | Files: `tests/test_store.py` | Done when: tests fail.
+- [x] 12 (R13-R14): Implement `issue_refund` with rule re-check and in-memory refund recording | Files: `copilot/store.py` | Done when: Task 11 tests pass.
 
 ## Tickets and isolation
-- [ ] 13 (R15-R17): Add failing tests for ticket validation/categories/priorities/order existence and ID sequencing | Files: `tests/test_store.py` | Done when: tests fail.
-- [ ] 14 (R15-R17): Implement `create_ticket` and `list_tickets` | Files: `copilot/store.py` | Done when: Task 13 tests pass.
-- [ ] 15 (R18): Add failing test proving two Store instances do not share tickets/refunds | Files: `tests/test_store.py` | Done when: test fails if global/shared state exists.
-- [ ] 16 (R18): Fix any shared-state issues; ensure instance-only counters/state | Files: `copilot/store.py` | Done when: Task 15 passes.
+- [x] 13 (R15-R17): Add failing tests for ticket validation/categories/priorities/order existence and ID sequencing | Files: `tests/test_store.py` | Done when: tests fail.
+- [x] 14 (R15-R17): Implement `create_ticket` and `list_tickets` | Files: `copilot/store.py` | Done when: Task 13 tests pass.
+- [x] 15 (R18): Add failing test proving two Store instances do not share tickets/refunds | Files: `tests/test_store.py` | Done when: test fails if global/shared state exists.
+- [x] 16 (R18): Fix any shared-state issues; ensure instance-only counters/state | Files: `copilot/store.py` | Done when: Task 15 passes.
 
 ## Finish
-- [ ] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (no agent/CLI work yet) | Files: `copilot/safety.py`, `copilot/store.py`, `tests/test_store.py` | Done when: contract review complete and tests still pass.
-- [ ] 18 (verification): Run `uv run pytest` | Files: none (test run) | Done when: all tests are green offline.
+- [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (no agent/CLI work yet) | Files: `copilot/safety.py`, `copilot/store.py`, `tests/test_store.py` | Done when: contract review complete and tests still pass.
+- [x] 18 (verification): Run `uv run pytest` | Files: none (test run) | Done when: all tests are green offline.
 - [ ] 19 (handoff): Update spec status to `Checked`/`Done` only when implementation+tests for this feature are merged; keep this task unchecked in spec-only phase | Files: `specs/001-store-and-tools/spec.md` | Done when: status reflects reality.
+
