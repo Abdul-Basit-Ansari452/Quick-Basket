@@ -1,7 +1,7 @@
 ﻿# Spec: Store, privacy, and support tools (Feature 1)
 
 - Feature: `001-store-and-tools`
-- Status: Draft
+- Status: Checked (implementation + offline tests passing; pending PR/merge)
 <!-- Draft = being written. Checked = you checked it against the brief. Done = merged. -->
 
 > A spec says WHAT and WHY. Do not write code, file names or libraries here.
