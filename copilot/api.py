@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import uuid
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from langgraph.types import Command
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -14,6 +17,9 @@ from copilot.config import get_model, store_today
 from copilot.logs import log_event
 from copilot.safety import mask_pii
 from copilot.store import Store
+
+
+WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 
 
 class ChatRequest(BaseModel):
@@ -97,6 +103,13 @@ def create_app(
             agent = build_agent(model=_get_model(), store=_get_store(), log_path=app.state.log_path)
             app.state.agents["main"] = agent
         return agent
+
+    if WEB_DIR.exists():
+        app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
+
+        @app.get("/", include_in_schema=False)
+        def index() -> FileResponse:
+            return FileResponse(WEB_DIR / "index.html")
 
     @app.get("/health")
     def health() -> dict[str, str]:

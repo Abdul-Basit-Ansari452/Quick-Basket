@@ -13,6 +13,7 @@ specs/
   004-logs-and-cli/
   005-evals-and-ci/
   006-fastapi-api/
+  007-web-ui/
 ```
 
 - `_templates/` has empty files to copy.
@@ -28,3 +29,4 @@ specs/
 | `004-logs-and-cli/` | JSONL logging, log summary, CLI (`chat`, `logs`, `triage`) | `copilot/logs.py`, `copilot/cli.py` | `tests/test_logs_and_cli.py` | Checked |
 | `005-evals-and-ci/` | Eval case files, offline eval smoke tests, GitHub Actions CI | `evals/cases.jsonl`, `evals/attacks.jsonl`, `evals/pii_cases.jsonl`, `.github/workflows/ci.yml` | `tests/test_evals_offline.py` | Checked |
 | `006-fastapi-api/` | FastAPI `/health` and `/chat` endpoint delegating to agent/safety/logs | `copilot/api.py` | `tests/test_api.py` | Checked |
+| `007-web-ui/` | Plain HTML/CSS/vanilla JS staff chat UI served by FastAPI (health, chat, thread reset, refund approval) | `web/index.html`, `web/styles.css`, `web/app.js`, `copilot/api.py` | `tests/test_web_ui.py`, `tests/test_api.py` | Draft (implemented, offline tests passing) |
