@@ -30,8 +30,17 @@
 - [x] 15 (R18): Add failing test proving two Store instances do not share tickets/refunds | Files: `tests/test_store.py` | Done when: test fails if global/shared state exists.
 - [x] 16 (R18): Fix any shared-state issues; ensure instance-only counters/state | Files: `copilot/store.py` | Done when: Task 15 passes.
 
+## Safety / guardrails (contract prep, TDD)
+- [x] S1 (R5/G7): Add failing tests for mask_pii (phones/CNIC/email/card/multi-PII/preserve IDs+prices/canary unchanged) | Files: `tests/test_safety.py` | Done when: tests fail because `copilot.safety` is missing (red).
+- [x] S2 (G1-G3): Add failing tests for check_input (empty/too_long/jailbreak phrases incl. Urdu/spacing/case, allow normal messages) | Files: `tests/test_safety.py` | Done when: red tests cover blocked/allowed cases.
+- [x] S3 (G5/G6/G8/G10 boundary): Add offline tests for canary/prompt-reveal blocking and refund rule enforcement boundary (no auto-pay when ineligible) | Files: `tests/test_safety.py` | Done when: tests define expected safety boundaries.
+- [x] S4 (contract): Implement `copilot/safety.py` with exact `mask_pii(text)` and `check_input(text)` names/signatures/behavior | Files: `copilot/safety.py` | Done when: safety tests pass.
+- [x] S5 (verification): Run `uv run pytest` after safety implementation | Files: none (test run) | Done when: all tests pass offline.
 ## Finish
-- [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (no agent/CLI work yet) | Files: `copilot/safety.py`, `copilot/store.py`, `tests/test_store.py` | Done when: contract review complete and tests still pass.
+- [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (no agent/CLI/logs work yet) | Files: `copilot/safety.py`, `copilot/store.py`, `tests/test_store.py`, `tests/test_safety.py` | Done when: contract review complete and tests still pass.
 - [x] 18 (verification): Run `uv run pytest` | Files: none (test run) | Done when: all tests are green offline.
 - [ ] 19 (handoff): Update spec status to `Checked`/`Done` only when implementation+tests for this feature are merged; keep this task unchecked in spec-only phase | Files: `specs/001-store-and-tools/spec.md` | Done when: status reflects reality.
+
+
+
 

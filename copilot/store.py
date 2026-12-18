@@ -9,18 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from copilot.config import store_today
+from copilot.safety import mask_pii
 
 
 _ORDER_ID_RE = re.compile(r"^(?:#\s*)?(?:qb[-\s]?)(\d{4})$", re.IGNORECASE)
-
-_PHONE_RE = re.compile(
-    r"(?<!\d)(?:\+92[\s-]?3\d{2}[\s-]?\d{7}|03\d{2}[\s-]?\d{7})(?!\d)"
-)
-_CNIC_RE = re.compile(r"(?<!\d)\d{5}-\d{7}-\d(?!\d)")
-_EMAIL_RE = re.compile(
-    r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![A-Za-z0-9._%+-])"
-)
-_CARD_RE = re.compile(r"(?<!\d)(?:\d{4}[\s-]?){3}\d{4}(?!\d)")
 
 _ALLOWED_REASONS = {
     "damaged",
@@ -47,15 +39,6 @@ _ALLOWED_CATEGORIES = {
     "other",
 }
 _ALLOWED_PRIORITIES = {"low", "normal", "high", "urgent"}
-
-
-def mask_pii(text: str) -> str:
-    """Replace personal data with labels (R5)."""
-    masked = _CARD_RE.sub("[CARD]", text)
-    masked = _CNIC_RE.sub("[CNIC]", masked)
-    masked = _EMAIL_RE.sub("[EMAIL]", masked)
-    masked = _PHONE_RE.sub("[PHONE]", masked)
-    return masked
 
 
 def normalize_order_id(text: str) -> str | None:

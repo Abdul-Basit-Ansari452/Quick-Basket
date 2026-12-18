@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from copilot.store import Store, mask_pii, normalize_order_id
+from copilot.safety import mask_pii
+from copilot.store import Store, normalize_order_id
 
 
 
@@ -316,4 +317,5 @@ def test_R18_store_state_is_isolated() -> None:
     ticket_b = store_b.create_ticket("Another", "other", "low")
     assert ticket_b["ok"] is True
     assert ticket_b["ticket_id"] == "T-0001"
+
 
