@@ -43,8 +43,16 @@
 - [x] S3 (G5/G6/G8/G10 boundary): Add offline tests for canary/prompt-reveal blocking and refund rule enforcement boundary (no auto-pay when ineligible) | Files: `tests/test_safety.py` | Done when: tests define expected safety boundaries.
 - [x] S4 (contract): Implement `copilot/safety.py` with exact `mask_pii(text)` and `check_input(text)` names/signatures/behavior | Files: `copilot/safety.py` | Done when: safety tests pass.
 - [x] S5 (verification): Run `uv run pytest` after safety implementation | Files: none (test run) | Done when: all tests pass offline.
+## Logs / CLI (Feature 2, TDD)
+- [x] L1 (L1-L4/L6): Add failing offline tests for `log_event` JSONL format, required fields (`time/level/event/thread_id`), PII masking, text truncation, and secret/API-key redaction | Files: `tests/test_logs_and_cli.py` | Done when: red tests fail because `copilot.logs`/`copilot.cli` missing.
+- [x] L2 (L7): Add failing offline tests for `summarize_logs` counts and missing-file zeros | Files: `tests/test_logs_and_cli.py` | Done when: red tests cover contract summary keys/counts.
+- [x] L3 (R27/L8): Add failing offline tests for CLI `logs`/`logs --last` and `chat` (new/exit) using injected fake model/store/input/print (no real API) | Files: `tests/test_logs_and_cli.py` | Done when: red tests cover CLI behavior.
+- [x] L4 (contract): Implement `copilot/logs.py` (`log_event`, `summarize_logs`) with JSONL + masking/redaction + truncation | Files: `copilot/logs.py` | Done when: log tests pass.
+- [x] L5 (contract): Implement `copilot/cli.py` (`chat`, `logs`, `logs --last`, `triage`) using passed-in model/store for tests; default chat uses config model/store | Files: `copilot/cli.py` | Done when: CLI tests pass and `python -m copilot.cli chat` entrypoint exists.
+- [x] L6 (verification): Run `uv run pytest` after logs/CLI implementation | Files: none (test run) | Done when: all tests pass offline.
+
 ## Finish
-- [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (no agent/CLI/logs work yet) | Files: `copilot/safety.py`, `copilot/store.py`, `tests/test_store.py`, `tests/test_safety.py` | Done when: contract review complete and tests still pass.
+- [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (agent/logs/cli present; no evals yet) | Files: `copilot/safety.py`, `copilot/store.py`, `copilot/agent.py`, `copilot/logs.py`, `copilot/cli.py`, `tests/test_store.py`, `tests/test_safety.py`, `tests/test_agent.py`, `tests/test_logs_and_cli.py` | Done when: contract review complete and tests still pass.
 - [x] 18 (verification): Run `uv run pytest` | Files: none (test run) | Done when: all tests are green offline.
 - [ ] 19 (handoff): Update spec status to `Checked`/`Done` only when implementation+tests for this feature are merged; keep this task unchecked in spec-only phase | Files: `specs/001-store-and-tools/spec.md` | Done when: status reflects reality.
 
