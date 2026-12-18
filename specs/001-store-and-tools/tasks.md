@@ -30,6 +30,13 @@
 - [x] 15 (R18): Add failing test proving two Store instances do not share tickets/refunds | Files: `tests/test_store.py` | Done when: test fails if global/shared state exists.
 - [x] 16 (R18): Fix any shared-state issues; ensure instance-only counters/state | Files: `copilot/store.py` | Done when: Task 15 passes.
 
+## Agent / tools (Feature 2, TDD)
+- [x] A1 (R24/R25 contract): Add failing tests for  `TOOL_NAMES` and `build_agent` tool exposure (`get_order/find_products/check_refund/issue_refund/create_ticket`) using fake model only | Files: `tests/test_agent.py` | Done when: red tests fail because `copilot.agent` is missing.
+- [x] A2 (R24/R2/R6): Add failing offline tests for tool wiring (`get_order` masked output, `find_products` results) via fake scripted tool calls | Files: `tests/test_agent.py` | Done when: red tests assert tool messages/results.
+- [x] A3 (G8/R14): Add failing offline test that `issue_refund` pauses for human approval (interrupt) and only issues on approve; reject does not issue | Files: `tests/test_agent.py` | Done when: red tests cover approve/reject paths.
+- [x] A4 (G1-G3/G6): Add failing offline tests for jailbreak input blocking before model call and canary leak output blocking | Files: `tests/test_agent.py` | Done when: red tests verify blocked reply and no model call/leak.
+- [x] A5 (contract): Implement `copilot/agent.py` with `TOOL_NAMES` and `build_agent(model, store, checkpointer=None, log_path=...)` using LangChain 1.x `create_agent` + middleware only | Files: `copilot/agent.py` | Done when: agent tests pass offline.
+- [x] A6 (verification): Run `uv run pytest` after agent implementation | Files: none (test run) | Done when: all tests pass offline.
 ## Safety / guardrails (contract prep, TDD)
 - [x] S1 (R5/G7): Add failing tests for mask_pii (phones/CNIC/email/card/multi-PII/preserve IDs+prices/canary unchanged) | Files: `tests/test_safety.py` | Done when: tests fail because `copilot.safety` is missing (red).
 - [x] S2 (G1-G3): Add failing tests for check_input (empty/too_long/jailbreak phrases incl. Urdu/spacing/case, allow normal messages) | Files: `tests/test_safety.py` | Done when: red tests cover blocked/allowed cases.
@@ -40,6 +47,7 @@
 - [x] 17 (contract): Confirm function names/signatures/return shapes match TECH-REQUIREMENTS section 4 exactly (no agent/CLI/logs work yet) | Files: `copilot/safety.py`, `copilot/store.py`, `tests/test_store.py`, `tests/test_safety.py` | Done when: contract review complete and tests still pass.
 - [x] 18 (verification): Run `uv run pytest` | Files: none (test run) | Done when: all tests are green offline.
 - [ ] 19 (handoff): Update spec status to `Checked`/`Done` only when implementation+tests for this feature are merged; keep this task unchecked in spec-only phase | Files: `specs/001-store-and-tools/spec.md` | Done when: status reflects reality.
+
 
 
 
