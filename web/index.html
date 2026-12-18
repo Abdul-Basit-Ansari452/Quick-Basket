@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickBasket Support Copilot</title>
+  <meta name="description" content="Staff support copilot for QuickBasket orders, products, and refunds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>QB</span>
+        </div>
+        <div class="brand-text">
+          <p class="eyebrow">Karachi Support Desk</p>
+          <h1>QuickBasket <span class="accent">Copilot</span></h1>
+          <p class="subtle">Orders, products, refunds, and tickets - with staff approval before refunds.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="health-card" aria-live="polite">
+          <span class="health-dot" id="health-dot" data-status="checking"></span>
+          <div>
+            <p class="health-label">API status</p>
+            <p class="health-value" id="health-text">Checking...</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="new-chat-btn" title="Start a fresh conversation">
+          <span class="btn-icon" aria-hidden="true">+</span>
+          New Chat
+        </button>
+      </div>
+    </header>
+
+    <main class="chat-layout">
+      <section class="panel transcript-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Conversation</p>
+            <h2>Support chat</h2>
+          </div>
+          <div class="thread-meta">
+            <span class="meta-label">Thread</span>
+            <code id="thread-id-display" class="thread-id">new</code>
+          </div>
+        </div>
+
+        <div id="approval-banner" class="approval-banner" hidden>
+          <div class="approval-banner-inner">
+            <div class="approval-icon" aria-hidden="true">!</div>
+            <div class="approval-copy">
+              <p class="approval-title">Refund approval required</p>
+              <p class="approval-text" id="approval-text">The copilot wants to issue a refund. Review the chat and approve or reject.</p>
+              <div class="approval-actions">
+                <button type="button" class="btn btn-approve" id="approve-btn">Approve refund</button>
+                <button type="button" class="btn btn-reject" id="reject-btn">Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="chat-transcript" class="transcript" aria-live="polite" aria-label="Chat transcript">
+          <div class="message message-assistant">
+            <div class="message-avatar" aria-hidden="true">QB</div>
+            <div class="message-bubble">
+              <p class="message-role">Copilot</p>
+              <p class="message-text">Assalam-o-Alaikum. I can help with QuickBasket order status, product questions, refund eligibility, and support tickets. Share an order ID (like QB-1001) or ask a question.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <p id="loading-indicator" class="loading" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="loading-text">Copilot is thinking...</span>
+          </p>
+          <p id="error-banner" class="error-banner" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <aside class="panel composer-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Send a message</p>
+            <h2>How can we help?</h2>
+          </div>
+        </div>
+
+        <div class="quick-actions" aria-label="Quick actions">
+          <p class="quick-actions-label">Quick actions</p>
+          <div class="quick-actions-grid">
+            <button type="button" class="chip" data-template="Where is order QB-1001?">Check Order</button>
+            <button type="button" class="chip" data-template="Is order QB-1001 eligible for a refund for SKU F-102? Reason: damaged.">Refund Eligibility</button>
+            <button type="button" class="chip" data-template="Please create a support ticket for order QB-1001. Category: delivery_problem, priority: high. Summary: ">Create Ticket</button>
+            <button type="button" class="chip" data-template="Do you have milk in stock?">Find Product</button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer-form" novalidate>
+          <label class="field-label" for="message-input">Message to copilot</label>
+          <textarea id="message-input" class="message-input" rows="5" maxlength="2000" placeholder="Type a message... e.g. 'Where is order QB-1001?'" required></textarea>
+          <div class="composer-footer">
+            <p class="hint" id="char-hint"><span id="char-count">0</span>/2000</p>
+            <div class="composer-actions">
+              <button type="submit" class="btn btn-primary" id="send-btn">
+                Send
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="safety-note">
+          <p class="safety-note-title">Staff safety notes</p>
+          <ul>
+            <li>Refunds are only issued after staff approval.</li>
+            <li>Personal details are masked before display/logging.</li>
+            <li>Use "New Chat" before handling a different customer.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>QuickBasket Support Copilot &middot; Internal staff tool &middot; Made-up demo data only</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

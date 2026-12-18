@@ -11,3 +11,4 @@
 - [x] 5 (deps): Add required FastAPI/test dependencies for offline API tests | Files: `pyproject.toml`, `uv.lock` | Done when: `uv run pytest` can import/run API tests.
 - [x] 6 (verification): Run `uv run pytest` offline | Files: none (test run) | Done when: all tests are green.
 - [x] Last: run `uv run pytest`, set the spec status to Checked/Done as appropriate | Done when: tests are green and status matches reality.
+
