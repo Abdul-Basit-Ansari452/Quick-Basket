@@ -66,4 +66,3 @@ uv run python -m copilot.cli logs --last 20
 
 - All data in `data/` is made-up (no real customer data).
 - Never commit `.env`, `.venv/`, or `logs/`.
-
