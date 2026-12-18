@@ -1,0 +1,16 @@
+[project]
+name = "quickbasket-copilot"
+version = "0.1.0"
+description = "QuickBasket support copilot built with LangChain 1.x"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.0.0",
+    "langchain-openai",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
