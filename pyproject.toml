@@ -16,3 +16,5 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+[tool.vercel]
+entrypoint = "copilot.api:app"
